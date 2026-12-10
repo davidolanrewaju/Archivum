@@ -1,0 +1,23 @@
+{
+  "name": "archivum",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=apps/api",
+    "build:api": "npm run build --workspace=apps/api",
+    "test:api": "npm test --workspace=apps/api --if-present"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/davidolanrewaju/Archivum.git"
+  },
+  "keywords": [],
+  "bugs": {
+    "url": "https://github.com/davidolanrewaju/Archivum/issues"
+  },
+  "homepage": "https://github.com/davidolanrewaju/Archivum#readme"
+}
