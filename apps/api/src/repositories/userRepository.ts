@@ -1,12 +1,10 @@
 import pool from "../database/db.js";
 import type {
-  NewUserRecord,
   SafeUser,
   UpdateUserRecord,
-  User,
 } from "../schema/userSchema.js";
 
-const SAFE_COLUMNS = `"id", "username", "email", "firstname", "lastname", "created_at", "updated_at"`;
+const SAFE_COLUMNS = `"id", "username", "email", "firstname", "lastname", "role", "created_at", "updated_at"`;
 
 export const userRepository = {
   async findAll(): Promise<SafeUser[]> {
@@ -14,24 +12,9 @@ export const userRepository = {
     return result.rows;
   },
 
-  async findById(id: string): Promise<User | null> {
+  async findById(id: string): Promise<SafeUser | null> {
     const result = await pool.query("SELECT * FROM users WHERE id = $1", [id]);
     return result.rows[0] ?? null;
-  },
-
-  async create(user: NewUserRecord): Promise<SafeUser> {
-    const columns = Object.keys(user);
-    const values = Object.values(user);
-    const placeholders = values.map((_, index) => `$${index + 1}`).join(", ");
-
-    const query = `
-      INSERT INTO users (${columns.map((col) => `"${col}"`).join(", ")})
-      VALUES (${placeholders})
-      RETURNING ${SAFE_COLUMNS}
-    `;
-
-    const result = await pool.query(query, values);
-    return result.rows[0];
   },
 
   async update(id: string, user: UpdateUserRecord): Promise<SafeUser | null> {

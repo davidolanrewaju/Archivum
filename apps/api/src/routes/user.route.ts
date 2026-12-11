@@ -3,7 +3,8 @@ import express, { type Request, type Response } from "express";
 
 import { userRepository } from "../repositories/userRepository.js";
 import type { UpdateUserRecord } from "../schema/userSchema.js";
-import { createUserSchema, updateUserSchema } from "../schema/userSchema.js";
+import { updateUserSchema } from "../schema/userSchema.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
 
 const router = express.Router();
 
@@ -17,38 +18,25 @@ router.get("/", async (_req: Request, res: Response) => {
   }
 });
 
-router.post("/", async (req: Request, res: Response) => {
+router.get("/:id", requireAuth, async(req:Request<{id: string}>, res:Response) => {
   try {
-    const parsedInput = createUserSchema.safeParse(req.body);
-    if (!parsedInput.success) {
-      return res.status(400).json({
-        status: 400,
-        message: "Validation failed",
-        errors: parsedInput.error.issues.map(({ path, message }) => ({
-          field: path.join("."),
-          message,
-        })),
-      });
-    }
+    const userId = req.params.id;
+    const user = await userRepository.findById(userId);
 
-    const { password, ...userFields } = parsedInput.data;
-    const password_hash = await bcrypt.hash(password, 10);
-
-    const createdUser = await userRepository.create({
-      ...userFields,
-      password_hash,
-    });
-
-    return res.status(201).json({ status: 201, data: createdUser });
-  } catch (error) {
-    console.error(error);
-    return res
-      .status(500)
-      .json({ status: 500, message: "Failed to create user" });
+    return res.status(200).json({
+      status: 200,
+      data: user
+    })
+  } catch(error){
+    return res.status(500).json({
+      status: 500,
+      message: "Failed to fetch user",
+      error
+    })
   }
-});
+})
 
-router.put("/:id", async (req: Request<{ id: string }>, res: Response) => {
+router.put("/:id", requireAuth, async (req: Request<{ id: string }>, res: Response) => {
   try {
     const userId = req.params.id;
     const existingUser = await userRepository.findById(userId);

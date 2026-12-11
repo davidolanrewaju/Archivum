@@ -1,0 +1,24 @@
+CREATE TYPE book_genre AS ENUM ('fiction', 'non-fiction', 'science', 'history', 'biography', 'fantasy', 'mystery', 'romance', 'thriller', 'self-help', 'other');
+
+CREATE TABLE books (
+    id UUID PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    author VARCHAR(255) NOT NULL,
+    publication_year INTEGER CHECK (publication_year >= 1000),
+    genre book_genre NOT NULL DEFAULT 'other',
+    format_type VARCHAR(50) NOT NULL CHECK(format_type IN ('standalone', 'episodic')) DEFAULT 'standalone',
+    release_status VARCHAR(50) NOT NULL CHECK(release_status IN ('ongoing', 'completed', 'hiatus')) DEFAULT 'completed',
+    cover_url VARCHAR(255) DEFAULT NULL,
+    file_url VARCHAR(255) DEFAULT NULL,
+    mime_type VARCHAR(50) DEFAULT NULL,
+    file_size_bytes BIGINT DEFAULT NULL CHECK (file_size_bytes > 0),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+);
+
+CREATE INDEX idx_books_title ON books(title);
+CREATE INDEX idx_books_author ON books(author);
+CREATE INDEX idx_books_genre ON books(genre);
+CREATE INDEX idx_books_publication_year ON books(publication_year);
+CREATE INDEX idx_books_format_type ON books(format_type);
+CREATE INDEX idx_books_release_status ON books(release_status);

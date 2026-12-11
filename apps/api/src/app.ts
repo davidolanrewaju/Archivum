@@ -5,6 +5,7 @@ import express, {
   type Response,
 } from "express";
 import userRoutes from "./routes/user.route.js";
+import authRoutes from "./routes/auth.route.js";
 
 const app: Express = express();
 
@@ -17,6 +18,7 @@ app.get("/health", (_req: Request, res: Response) => {
   });
 });
 
+app.use("/api/v1/auth", authRoutes)
 app.use("/api/v1/users", userRoutes);
 
 app.use(

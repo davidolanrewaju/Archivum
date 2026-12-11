@@ -19,5 +19,11 @@
   "bugs": {
     "url": "https://github.com/davidolanrewaju/Archivum/issues"
   },
-  "homepage": "https://github.com/davidolanrewaju/Archivum#readme"
+  "homepage": "https://github.com/davidolanrewaju/Archivum#readme",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.3"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.10"
+  }
 }
